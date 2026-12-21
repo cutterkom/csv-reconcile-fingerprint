@@ -1,9 +1,9 @@
 [project]
 name = "csv-reconcile-fingerprint"
-version = "0.1.8"
+version = "0.2.0"
 description = "A scoring plugin for csv-reconcile using fingerprint clustering."
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 authors = [{name = "Katharina Brunner"}]
 license = {text = "Apache-2.0"}
 classifiers = [
@@ -25,7 +25,11 @@ Issues = "https://github.com/cutterkom/csv-reconcile-fingerprint/issues"
 CI = "https://github.com/cutterkom/csv-reconcile-fingerprint/actions"
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest>=9.0.3"]
 
 [project.entry-points."csv_reconcile.scorers"]
 fingerprint = "csv_reconcile_fingerprint"
+
+[tool.poetry.dependencies]
+# Locking only: csv-reconcile declares python <4.0
+python = ">=3.10,<4.0"
